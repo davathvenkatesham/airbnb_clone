@@ -1,0 +1,71 @@
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+      <a class="navbar-brand" href="/listings"><i class="fa fa-suitcase" aria-hidden="true"></i></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+          <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+          <div class="navbar-nav">
+              <a class="nav-link" href="/listings">Explore</a>
+          </div>
+          <div class="mx-auto search-bar">
+              <form class="d-flex justify-content-center" action="/search" method="GET">
+                  <input class="form-control me-2 search-input" type="search" name="query" placeholder="Search for stays..." aria-label="Search">
+                  <button class="btn btn-outline-primary search-btn" type="submit">
+                      <i class="fa fa-search"></i>
+                  </button>
+              </form>
+          </div>
+          <div class="navbar-nav ms-auto">
+              <a class="nav-link" href="/listings/new">Airbnb your Home</a>
+              <% if (!currUser) { %>
+              <a class="nav-link active" aria-current="page" href="/signup"><b>Sign Up</b></a>
+              <a class="nav-link" href="/login"><b>Log In</b></a>
+              <% } %> 
+              <% if (currUser) { %>
+              <a class="nav-link" href="/logout"><b>Log Out</b></a>
+              <% } %>
+          </div>
+      </div>
+  </div>
+</nav>
+
+<style>
+.search-bar {
+    width: 35%; /* Reduced width for the search bar */
+}
+
+.search-input {
+    border-radius: 20px;
+    border: 1px solid #ced4da;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.search-input:focus {
+    box-shadow: 0px 0px 8px rgba(59, 130, 246, 0.5);
+    border-color: #3b82f6;
+    outline: none;
+}
+
+.search-btn {
+    border-radius: 20px;
+    padding: 0 15px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.search-btn:hover {
+    background-color: #3b82f6;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .search-bar {
+        width: 80%; /* Adjust for smaller screens */
+        margin-top: 10px;
+    }
+}
+</style>

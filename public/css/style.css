@@ -1,0 +1,47 @@
+/* body{
+    background-color: rgb(215, 100, 58);
+} */
+
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+.fa-suitcase{
+    color: rgb(222, 25, 25);
+    font-size: 2rem;
+}
+
+.nav-link{
+    color: rgb(15, 11, 11) !important;
+}
+
+.card{
+    border: none;
+    margin-bottom: 2rem;
+    /* border: 1px solid #ddd; */
+    
+}
+
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+.card-body{
+    padding: 0 !important;
+}
+.card-text{
+    font-weight: 400 !important;
+}
+
+#map {
+    width: 100%;
+    height: 400px;
+}
+
+
+/* .card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+} */
