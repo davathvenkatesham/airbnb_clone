@@ -17,13 +17,16 @@
               </form>
           </div>
           <div class="navbar-nav ms-auto">
-              <a class="nav-link" href="/listings/new">Airbnb your Home</a>
-              <% if (!currUser) { %>
+              <a class="nav-link" href="/listings/new">Add new Listing</a>
+              <% if(!currUser){ %>
+                <!-- if user is logged out then it is visible -->
               <a class="nav-link active" aria-current="page" href="/signup"><b>Sign Up</b></a>
               <a class="nav-link" href="/login"><b>Log In</b></a>
               <% } %> 
               <% if (currUser) { %>
-              <a class="nav-link" href="/logout"><b>Log Out</b></a>
+                <!-- if user is logged in then it is visisble -->
+                <!-- <a class="nav-link">Welcome, <%= currUser.username %></a>  added -->
+                <a class="nav-link" href="/logout"><b>Log Out</b></a>
               <% } %>
           </div>
       </div>

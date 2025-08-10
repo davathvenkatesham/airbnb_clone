@@ -20,7 +20,8 @@
             </div>
             <div class="mb-3">
                 <label for="image" class="form-label">Image URL</label>
-                <input id="image" type="file" name="listing[image]" class="form-control" required>
+                <input id="image" type="file" name="listing[image]" class="form-control" required> 
+                <!-- type=file -->
                 <div class="invalid-feedback">
                     Please fill out this field.
                 </div>
@@ -56,14 +57,14 @@
     <script>
         // Bootstrap form validation
         (function() {
-            'use strict';
-            var forms = document.querySelectorAll('.needs-validation');
+            'use strict';//enforces strict mode to catch errors and enforce safer JavaScript practices.
+            var forms = document.querySelectorAll('.needs-validation');//document.querySelectorAll() returns a NodeList.
 
-            Array.prototype.slice.call(forms).forEach(function(form) {
+            Array.prototype.slice.call(forms).forEach(function(form) {//.slice.call(forms) converts it into a real array 
                 form.addEventListener('submit', function(event) {
                     if (!form.checkValidity()) {
-                        event.preventDefault();
-                        event.stopPropagation();
+                        event.preventDefault();//If invalid, event.preventDefault() stops form submission.
+                        event.stopPropagation();//event.stopPropagation() prevents further event bubbling 
                     }
                     form.classList.add('was-validated');
                 }, false);

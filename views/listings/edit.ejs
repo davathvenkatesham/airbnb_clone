@@ -87,6 +87,26 @@
                         Please fill out this field.
                     </div>
                 </div>
+                <!-- <div class="mb-3"> -->
+                    <!-- original listing image -->
+                    <!-- <br/>
+
+                     <img src="<%= listing.image.url %>"/>
+
+                </div> -->
+
+                <div class="mb-3 text-center">
+                <label class="form-label fw-bold">
+                    <i class="fa-solid fa-image"></i> Current Image
+                </label>
+                <div style="max-width: 300px; margin: 0 auto;">
+                    <img src="<%= listing.image.url %>" 
+                        class="img-fluid rounded shadow-sm border" 
+                        alt="Current Listing Image">
+                </div>
+                </div>
+
+
                 <div class="mb-3">
                     <label for="image" class="form-label"><i class="fa-solid fa-image"></i>Upload New Image</label>
                     <input type="file" class="form-control" id="image" name="listing[image]" 

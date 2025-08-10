@@ -5,18 +5,17 @@ const ExpressError = require("../utils/ExpressError.js");
 const { listingSchema } = require("../schema.js");
 const Listing = require('../models/listing.js');
 const mongoose = require('mongoose');
-const { isLoggedIn, validateListing } = require("../middleware.js");
-const listingControllers = require("../controllers/listings.js");
-const multer = require('multer');
+const { isLoggedIn, validateListing } = require("../middleware.js");//for checking logged in or not ,    Middleware to check if a user is logged in and validate listing data with Joi.
+const listingControllers = require("../controllers/listings.js");  //MVC
+const multer = require('multer'); //Uses Multer to handle file uploads, with files stored in Cloudinary using custom storage engine.
 const { storage } = require('../cloudConfig.js');
-const upload = multer({ storage });
-// const upload = multer({ dest: 'uploads/' });
+const upload = multer({ storage });// const upload = multer({ dest: 'uploads/' });
 
 // index route
 router.route("/")
     .get(wrapAsync(listingControllers.index))
     .post(upload.single('listing[image]'),validateListing, wrapAsync(listingControllers.createListing));
-
+ 
 // new route
 router.get("/new", isLoggedIn, wrapAsync(listingControllers.renderNewForm));
 

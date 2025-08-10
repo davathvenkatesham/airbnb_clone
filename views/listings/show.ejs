@@ -1,7 +1,7 @@
 <% layout("/layouts/boilerplate") %>
 <script>
     const mapboxToken = '<%= process.env.MAPBOX_TOKEN %>';
-    const coordinates = '<%- JSON.stringify(listing.geometry.coordinates) %>';
+    const listing = <%- JSON.stringify(listing) %>;
 </script>
 <body>
     <div style="max-width: 600px; margin: auto; text-align: center; font-family: Arial, sans-serif;">
@@ -55,7 +55,7 @@
             <hr>
             <div class="container my-5">
                 <h4 class="display-6 mb-4">All Reviews</h4>
-                <% if (listing.reviews.length > 0) { %>
+                <% if (listing.reviews.length > 0) { %> <!-- if review exists -->
                     <div class="row g-4">
                         <% listing.reviews.forEach(function(review) { %>
                             <div class="col-md-6">
@@ -82,13 +82,19 @@
                     <p>No reviews yet.</p>
                 <% } %>
             </div>
+            <!-- <div class="col-8 offset-3 mb-3">
+
+            </div> -->
+            
         </div>
         <div class="container my-5">
             <h3>Where u'll be</h3>
-            <div id="map" style="height: 400px; width: 80vh;"></div>
+            <div id="map" style="height: 400px; width: 100%;">
+
+            </div>
         </div>
     </div>
-
+    
     <script src="/js/map.js"></script>
 </body>
 
